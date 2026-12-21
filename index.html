@@ -601,7 +601,9 @@
   // Googleの外（ホームページなど）に置いたときは、ここに書いたApps ScriptのURLを呼ぶ
   const API_URL = 'https://script.google.com/macros/s/AKfycbyj2LRjAUOHUMJBQ3aeFvBXoG6_9E3hayxzNowuUg3EHupkd2WNzEx3S8SuY-NaUeaTOw/exec'
   const isGas = typeof google !== 'undefined' && google.script && google.script.run
-  const isApi = !isGas && (/^https?:$/.test(location.protocol) || /[?&]api\b/.test(location.search))
+  // ?preview を付けて開くと「お試し表示」になる：まだ始めていないお店の画面も見られる。Google には何も送らず、予約も入らない（空きはにせの数字）
+  const isPreview = /[?&]preview\b/.test(location.search)
+  const isApi = !isGas && !isPreview && (/^https?:$/.test(location.protocol) || /[?&]api\b/.test(location.search))
   function call(name, ...args) {
     if (isApi) {
       // text/plain で送ると、ブラウザの事前確認（CORS）なしで届く。Googleのログイン情報は送らない
@@ -624,7 +626,7 @@
       const t = new Date(); const today = ymd(t); t.setDate(t.getDate() + 60)
       const en = { 南大門: 'Yakiniku Nandaimon Shinmachi', 帆立家: 'Aomori Hotateya', 柿源: 'Unagi Kakigen' }
       const label = { 南大門: '焼肉 南大門 新町店', 帆立家: '青森 帆立家', 柿源: 'うなぎの柿源' }
-      return { stores: BUILTIN.stores.filter((s) => s.open !== false).map((s) => Object.assign({}, s, { label: label[s.name] || s.name, en: en[s.name] })), minDate: today, maxDate: ymd(t), closedDates: [], cancelFeePerPerson: 3000, lateReleaseMinutes: 15 }
+      return { stores: BUILTIN.stores.filter((s) => isPreview || s.open !== false).map((s) => Object.assign({}, s, { label: label[s.name] || s.name, en: en[s.name] })), minDate: today, maxDate: ymd(t), closedDates: [], cancelFeePerPerson: 3000, lateReleaseMinutes: 15 }
     },
     getAvailability() {
       const slots = []
@@ -814,7 +816,7 @@
   function addDays(ds, n) { const [y, m, d] = ds.split('-').map(Number); return ymd(new Date(y, m - 1, d + n)) }
   function builtinConfig() {
     const today = jstToday()
-    return { stores: BUILTIN.stores.filter((s) => s.open !== false), minDate: today, maxDate: addDays(today, BUILTIN.daysAhead), closedDates: BUILTIN.closedDates, cancelFeePerPerson: BUILTIN.cancelFeePerPerson, lateReleaseMinutes: BUILTIN.lateReleaseMinutes }
+    return { stores: BUILTIN.stores.filter((s) => isPreview || s.open !== false), minDate: today, maxDate: addDays(today, BUILTIN.daysAhead), closedDates: BUILTIN.closedDates, cancelFeePerPerson: BUILTIN.cancelFeePerPerson, lateReleaseMinutes: BUILTIN.lateReleaseMinutes }
   }
 
   let fixedStore = null
