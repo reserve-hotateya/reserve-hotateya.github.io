@@ -603,6 +603,22 @@
   const isGas = typeof google !== 'undefined' && google.script && google.script.run
   // ?preview を付けて開くと「お試し表示」になる：まだ始めていないお店の画面も見られる。Google には何も送らず、予約も入らない（空きはにせの数字）
   const isPreview = /[?&]preview\b/.test(location.search)
+  // どこから来たか（経路）。予約と一緒に送り、シートの「経路」の列に入る。
+  // リンクに付けた ?from=insta / ?from=google が一番確か。無いときは、アプリの種類とリンク元から当てる（auto: を頭に付ける）
+  const SOURCE = (() => {
+    const q = new URLSearchParams(location.search)
+    const from = (q.get('from') || q.get('utm_source') || '').toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 20)
+    if (from) return from
+    const ua = navigator.userAgent || ''
+    let host = ''
+    try { host = new URL(q.get('r') || document.referrer).hostname.toLowerCase() } catch (e) {}
+    if (/Instagram/i.test(ua) || /instagram\./.test(host)) return 'auto:instagram'
+    if (/\bLine\//i.test(ua) || /(^|\.)line\.me$/.test(host)) return 'auto:line'
+    if (/FBAN|FBAV/i.test(ua) || /facebook\./.test(host)) return 'auto:facebook'
+    if (/google\./.test(host) || /\bGSA\//.test(ua)) return 'auto:google'
+    if (host && host !== location.hostname && !/github\.io$/.test(host)) return 'auto:' + host.replace(/^www\./, '').slice(0, 30)
+    return ''
+  })()
   const isApi = !isGas && !isPreview && (/^https?:$/.test(location.protocol) || /[?&]api\b/.test(location.search))
   function call(name, ...args) {
     if (isApi) {
@@ -1196,13 +1212,13 @@
     if (isTakeout()) return {
       mode: 'takeout', store: state.store, date: $('date').value, time: state.time, items: orderItems().map((x) => ({ id: x.item.id, qty: x.qty })),
       name: state.lang === 'ja' ? toKatakana($('name').value) : $('name').value.trim(), phone: phoneValue(),
-      note: $('note').value.trim(), agree: $('agree').checked, website: $('website').value, lang: state.lang,
+      note: $('note').value.trim(), agree: $('agree').checked, website: $('website').value, lang: state.lang, src: SOURCE,
     }
     return {
       store: state.store, date: $('date').value, time: state.time, people: Number($('people').value),
       adults: Number($('adults').value), kids: Number($('kids').value),
       name: state.lang === 'ja' ? toKatakana($('name').value) : $('name').value.trim(), phone: phoneValue(), email: '',
-      note: $('note').value.trim(), agree: $('agree').checked, website: $('website').value, lang: state.lang,
+      note: $('note').value.trim(), agree: $('agree').checked, website: $('website').value, lang: state.lang, src: SOURCE,
       plan: state.plan, course: state.plan === 'course' ? state.course : '', drink: state.plan === 'course' && state.drink,
       tables: seatChoice() ? state.tables : 0,
     }
