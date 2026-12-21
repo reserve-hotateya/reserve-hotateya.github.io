@@ -149,6 +149,8 @@
   /* テイクアウトの注文（品ごとに数を選ぶ） */
   .modeback { font: inherit; font-size: 13px; display: block; margin: 0 auto 14px; padding: 8px 12px; border: 0; background: transparent; color: var(--on-bg-sub); text-decoration: underline; cursor: pointer; }
   .to-items { display: grid; gap: 8px; }
+  .to-note { display: block; margin-top: 8px; color: var(--sub, #6f685e); font-size: 12px; font-weight: 400; line-height: 1.7; }
+  .to-note.warn { color: #b42318; font-weight: 700; }
   .to-item { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 2px; background: #fff; }
   .to-item b { font-size: 17px; font-weight: 600; letter-spacing: .06em; }
   .to-item small { display: block; font-size: 13px; color: var(--sub); margin-top: 2px; }
@@ -424,7 +426,7 @@
       tel: 'お電話でのご予約・ご相談', sep: '　',
       modeAsk: 'ご希望の内容をお選びください', modeSeat: 'お席のご予約', modeTakeout: 'うな重テイクアウトのご予約', modeTakeoutSub: 'お店でのお受け取り', modeBack: '← お席のご予約／テイクアウトを選び直す',
       toStep: 'ご注文・お受け取りの日時', toLead: 'ご注文の内容と、お受け取りの日時をお選びください', toItems: 'ご注文', toTime: 'お受け取りの時間', toTax: '税込', toTotal: '合計',
-      toPolicy: 'ご注文の変更・キャンセルは、<b>お受け取りの前日まで</b>にお電話でご連絡ください。<br>お支払いは、お受け取りのときに店頭でお願いいたします。',
+      toBulk: (q, d) => q + '個以上のご注文は、お受け取りの' + d + '日前までにお願いいたします。', toPolicy: 'ご注文の変更・キャンセルは、<b>お受け取りの前日まで</b>にお電話でご連絡ください。<br>お支払いは、お受け取りのときに店頭でお願いいたします。',
       kPickup: 'お受け取り', kOrder: 'ご注文', toConfirmTitle: 'ご注文内容の確認', toSubmit: 'この内容で注文する', toDone: 'ご注文を承りました',
       toDoneMail: 'この画面がご注文の控えです。<br>スクリーンショットなどで保存してください。<br>変更・キャンセルはお電話にてご連絡ください。',
       plan: 'ご予約の内容', planSeat: '席のみ予約', planCourse: 'コース予約', courseNote: 'コースは大人の人数分をご用意します。お子さまのお料理は、当日お店でご注文ください。',
@@ -467,7 +469,7 @@
       tel: 'Reservations & inquiries by phone', sep: ' ', doneSep: '  ·  ',
       modeAsk: 'What would you like to do?', modeSeat: 'Reserve a table', modeTakeout: 'Order Unaju to take out', modeTakeoutSub: 'Pick up at the restaurant', modeBack: '← Choose again: table or takeout',
       toStep: 'Order & pickup time', toLead: 'Please choose your order and pickup date and time', toItems: 'Order', toTime: 'Pickup time', toTax: 'tax incl.', toTotal: 'Total',
-      toPolicy: 'To change or cancel your order, please call us <b>by the day before pickup</b>.<br>Please pay at the restaurant when you pick up your order.',
+      toBulk: (q, d) => 'Orders of ' + q + ' or more must be placed at least ' + d + ' days before pickup.', toPolicy: 'To change or cancel your order, please call us <b>by the day before pickup</b>.<br>Please pay at the restaurant when you pick up your order.',
       kPickup: 'Pickup', kOrder: 'Order', toConfirmTitle: 'Confirm your order', toSubmit: 'Place this order', toDone: 'Your order is confirmed',
       toDoneMail: 'This screen is your order confirmation.<br>Please save it, for example with a screenshot.<br>To change or cancel, please call us.',
       plan: 'Booking type', planSeat: 'Table only', planCourse: 'Course meal', courseNote: 'The course is prepared for each adult. Please order children\'s meals at the restaurant.',
@@ -510,7 +512,7 @@
       tel: '电话预约・咨询', sep: '　',
       modeAsk: '请选择您需要的服务', modeSeat: '预约座位', modeTakeout: '预约鳗鱼饭外带', modeTakeoutSub: '到店自取', modeBack: '← 重新选择：订座／外带',
       toStep: '订单・取餐日期和时间', toLead: '请选择订单内容和取餐日期、时间', toItems: '订单', toTime: '取餐时间', toTax: '含税', toTotal: '合计',
-      toPolicy: '如需更改或取消订单，请<b>最晚于取餐前一天</b>致电联系我们。<br>请在取餐时到店付款。',
+      toBulk: (q, d) => q + '份以上的订单，请最晚于取餐' + d + '天前下单。', toPolicy: '如需更改或取消订单，请<b>最晚于取餐前一天</b>致电联系我们。<br>请在取餐时到店付款。',
       kPickup: '取餐', kOrder: '订单', toConfirmTitle: '确认订单内容', toSubmit: '确认下单', toDone: '订单已受理',
       toDoneMail: '本页面即为您的订单凭证。<br>请截图保存。<br>如需更改或取消，请致电联系我们。',
       plan: '预约类型', planSeat: '仅订座', planCourse: '套餐预约', courseNote: '套餐按成人人数准备。儿童餐请到店后点餐。',
@@ -553,7 +555,7 @@
       tel: '電話預約・諮詢', sep: '　',
       modeAsk: '請選擇您需要的服務', modeSeat: '預約座位', modeTakeout: '預約鰻魚飯外帶', modeTakeoutSub: '到店自取', modeBack: '← 重新選擇：訂位／外帶',
       toStep: '訂單・取餐日期與時間', toLead: '請選擇訂單內容與取餐日期、時間', toItems: '訂單', toTime: '取餐時間', toTax: '含稅', toTotal: '合計',
-      toPolicy: '如需更改或取消訂單，請<b>最晚於取餐前一天</b>來電聯繫我們。<br>請於取餐時到店付款。',
+      toBulk: (q, d) => q + '份以上的訂單，請最晚於取餐' + d + '天前下單。', toPolicy: '如需更改或取消訂單，請<b>最晚於取餐前一天</b>來電聯繫我們。<br>請於取餐時到店付款。',
       kPickup: '取餐', kOrder: '訂單', toConfirmTitle: '確認訂單內容', toSubmit: '確認下單', toDone: '訂單已受理',
       toDoneMail: '本頁面即為您的訂單憑證。<br>請截圖保存。<br>如需更改或取消，請來電聯繫我們。',
       plan: '預約類型', planSeat: '僅訂位', planCourse: '套餐預約', courseNote: '套餐按成人人數準備。兒童餐請到店後點餐。',
@@ -818,11 +820,11 @@
       { name: '南大門', open: false, label: '焼肉 南大門 新町店', en: 'Yakiniku Nandaimon Shinmachi', maxPartySize: 8, closedWeekdays: [], closedDates: ['2026-12-31', '2027-01-06'], phone: '017-777-2377', courses: NANDAIMON_COURSES, courseRule: { minPeople: 2, daysBefore: 1 }, drink: { price: 2200, minutes: 100, lastOrder: 20 }, tableSize: 4, busyTableSize: 5, busyWeekdays: [5, 6, 0], busyDates: [], snugChoice: false, minDaysAhead: 1, cutoffTime: '22:00', kidsAge: 'under4th', seatTypes: [], takeout: null },
       { name: '帆立家', label: '青森 帆立家', en: 'Aomori Hotateya', maxPartySize: 8, closedWeekdays: [], closedDates: ['2027-01-07'], phone: '017-757-9255', courses: [], courseRule: null, drink: null, tableSize: 4, busyTableSize: 0, busyWeekdays: [], busyDates: [], snugChoice: true, walkIn: true, seatLimit: { from: '00:00', minutes: 120, lastOrder: 90 }, minDaysAhead: 1, cutoffTime: '23:00', kidsAge: 'preschool', seatTypes: [], takeout: null },
       { name: '柿源', open: false, label: 'うなぎの柿源', en: 'Unagi Kakigen', maxPartySize: 6, closedWeekdays: [], closedDates: ['2026-12-31', '2027-01-05'], phone: '017-763-0015', courses: [], courseRule: null, drink: null, tableSize: 6, busyTableSize: 0, busyWeekdays: [], busyDates: [], snugChoice: false, minDaysAhead: 1, cutoffTime: '', kidsAge: '', seatTypes: [{ max: 1, ja: 'カウンター', en: 'Counter', 'zh-Hans': '吧台座位', 'zh-Hant': '吧台座位' }, { max: 2, ja: '2名席', en: 'Table for 2', 'zh-Hans': '2人桌', 'zh-Hant': '2人桌' }, { max: 4, ja: '4名席', en: 'Table for 4', 'zh-Hans': '4人桌', 'zh-Hant': '4人桌' }, { max: 6, perSlot: 1, ja: '6名席', en: 'Table for 6', 'zh-Hans': '6人桌', 'zh-Hant': '6人桌' }],
-        // うな重のテイクアウト（Code.gs の takeout と同じにしておく。★ 仮：金額と受け取りの時間はお店に確認中）
-        takeout: { times: [['17:00', '19:30']], stepMinutes: 30, minutes: 30, items: [
-          { id: 'nami', short: '並', price: 0, name: { ja: 'うな重（並）', en: 'Unaju – Regular', 'zh-Hans': '鳗鱼饭（并）', 'zh-Hant': '鰻魚飯（並）' } },
-          { id: 'jo', short: '上', price: 0, name: { ja: 'うな重（上）', en: 'Unaju – Premium', 'zh-Hans': '鳗鱼饭（上）', 'zh-Hant': '鰻魚飯（上）' } },
-          { id: 'tokujo', short: '特上', price: 0, name: { ja: 'うな重（特上）', en: 'Unaju – Special Premium', 'zh-Hans': '鳗鱼饭（特上）', 'zh-Hant': '鰻魚飯（特上）' } },
+        // うな重のテイクアウト（Code.gs の takeout と同じにしておく。2026-12-21 にお店から：10時〜20時・税込の金額・10個以上は2日前まで）
+        takeout: { times: [['10:00', '20:00']], stepMinutes: 30, minutes: 30, bulk: { qty: 10, daysBefore: 2 }, items: [
+          { id: 'nami', short: '並', price: 1922, name: { ja: 'うな重（並）', en: 'Unaju – Regular', 'zh-Hans': '鳗鱼饭（并）', 'zh-Hant': '鰻魚飯（並）' } },
+          { id: 'jo', short: '上', price: 3434, name: { ja: 'うな重（上）', en: 'Unaju – Premium', 'zh-Hans': '鳗鱼饭（上）', 'zh-Hant': '鰻魚飯（上）' } },
+          { id: 'tokujo', short: '特上', price: 5162, name: { ja: 'うな重（特上）', en: 'Unaju – Special Premium', 'zh-Hans': '鳗鱼饭（特上）', 'zh-Hant': '鰻魚飯（特上）' } },
         ] } },
     ],
     daysAhead: 60, closedDates: [], cancelFeePerPerson: 3000, lateReleaseMinutes: 15,
@@ -951,6 +953,13 @@
     renderItems()
   }
   function submitLabel() { return t(isTakeout() ? 'toSubmit' : 'submit') }
+  // 数が多い注文（例：10個以上）で、選んだ日が締め切りより近いとき true
+  function bulkLate() {
+    const tk = storeTakeout(); const d = $('date').value
+    if (!tk || !tk.bulk || !d || !isTakeout()) return false
+    const n = tk.items.reduce((a, i) => a + (state.qty[i.id] || 0), 0)
+    return n >= tk.bulk.qty && d < addDays(state.config.minDate, tk.bulk.daysBefore)
+  }
   function renderItems() {
     const tk = storeTakeout()
     if (!tk) { $('toItems').innerHTML = ''; return }
@@ -958,7 +967,8 @@
       return '<div class="to-item"><div><b>' + esc(itemName(i)) + '</b>' + (i.price ? '<small>' + esc(t('yen')(i.price)) + '（' + esc(t('toTax')) + '）</small>' : '') + '</div>'
         + '<div class="qty"><button type="button" data-qty="' + esc(i.id) + '" data-d="-1" aria-label="−"' + (n ? '' : ' disabled') + '>−</button><output>' + n + '</output><button type="button" data-qty="' + esc(i.id) + '" data-d="1" aria-label="+"' + (n >= 99 ? ' disabled' : '') + '>＋</button></div></div>' }).join('')
     const total = orderTotal()
-    $('toTotal').innerHTML = total ? t('toTotal') + '<b>' + esc(t('yen')(total)) + '</b>（' + esc(t('toTax')) + '）' : ''
+    $('toTotal').innerHTML = (total ? t('toTotal') + '<b>' + esc(t('yen')(total)) + '</b>（' + esc(t('toTax')) + '）' : '')
+      + (tk.bulk ? '<small class="to-note' + (bulkLate() ? ' warn' : '') + '">' + esc(t('toBulk')(tk.bulk.qty, tk.bulk.daysBefore)) + '</small>' : '')
   }
   $('toItems').onclick = (ev) => {
     const b = ev.target.closest('[data-qty]'); if (!b) return
@@ -1123,6 +1133,7 @@
   function setDate(ds) {
     $('date').value = ds
     $('calPicked').innerHTML = ds ? t('picked')(fmtDate(ds)) : t('pickDate')
+    if (isTakeout()) renderItems() // 「10個以上は2日前まで」の注意を出し直す
   }
   function renderCal() {
     const c = state.config
@@ -1233,6 +1244,7 @@
     if (!tk && !v.people) out.push([t('people'), $('adults')])
     if (!v.date) out.push([t('date'), $('cal')])
     if (!v.time) out.push([t(tk ? 'toTime' : 'time'), $('slots')])
+    if (tk && bulkLate()) out.push([t('toBulk')(storeTakeout().bulk.qty, storeTakeout().bulk.daysBefore), $('cal')])
     if (tk) { /* 席・コースは聞かない */ } else if (seatChoice() && v.tables !== 1 && v.tables !== 2) out.push([t('seating'), $('seatBox')])
     if (!tk && storeCourses().length && !(v.plan === 'seat' || (v.plan === 'course' && !!v.course))) out.push([t('kPlan'), document.querySelector('[data-plan]') ? document.querySelector('[data-plan]').parentNode : $('form')])
     if (!$('name').value.trim()) out.push([t('name'), $('name')])
