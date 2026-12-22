@@ -298,7 +298,7 @@
   <form class="form" id="form" method="dialog">
     <button type="button" class="fclose" id="fClose" aria-label="閉じる">×</button>
     <h2 id="fTitle">電話予約を入れる</h2>
-    <p class="fhint" id="fHint" hidden>この予約は、人数・日にち・時間・席を編集できます。お名前や電話番号は、カレンダーで変更してください。</p>
+    <p class="fhint" id="fHint" hidden>ネット予約は、人数・日にち・時間・席を編集できます。お名前や電話番号は、カレンダーで変更してください。</p>
     <div class="field"><label for="fName">お名前</label><input id="fName" autocomplete="off" placeholder="例：ヤマダ"></div>
     <div class="row2 keep" id="fParty">
       <div class="field"><label for="fAdults">大人</label><select id="fAdults"></select></div>
@@ -757,7 +757,7 @@
     const lock = !!e && !e.src
     const tk = !!e && !!e.takeout
     $('fHint').hidden = !lock
-    $('fHint').textContent = tk ? 'テイクアウトの注文は、受け取りの日にちと時間を編集できます。注文の中身は、カレンダーで変更してください。' : 'この予約は、人数・日にち・時間・席を編集できます。お名前や電話番号は、カレンダーで変更してください。'
+    $('fHint').textContent = tk ? 'テイクアウトの注文は、受け取りの日にちと時間を編集できます。注文の中身は、カレンダーで変更してください。' : 'ネット予約は、人数・日にち・時間・席を編集できます。お名前や電話番号は、カレンダーで変更してください。'
     $('fParty').hidden = tk; $('fDelete').textContent = tk ? 'この注文を取り消す' : 'この予約を取り消す'
     $('fDelete').hidden = !e
     ;['fName', 'fPhone', 'fNote', 'fKoagari'].forEach((id) => { $(id).disabled = lock })
