@@ -810,7 +810,7 @@
           en: 'Salted kalbi, beef kalbi, crunchy kalbi, juicy kalbi, beef belly, diced kalbi, pork belly, kimchi, salad, lettuce wraps, yangnyeom tofu, rice & soup',
           'zh-Hans': '盐味牛五花・国产牛五花・脆口牛五花・多汁牛五花・牛腩・牛五花粒・猪五花・泡菜拼盘・蔬菜沙拉・生菜・韩式辣酱豆腐・米饭和汤',
           'zh-Hant': '鹽味牛五花・國產牛五花・脆口牛五花・多汁牛五花・牛腩・牛五花粒・豬五花・泡菜拼盤・蔬菜沙拉・生菜・韓式辣醬豆腐・白飯和湯' } },
-      { id: 'tokusen', price: 4400, img: 'https://reserve-hotateya.github.io/img/course-tokusen.jpg',
+      { id: 'tokusen', price: 4400, tableSize: 4, img: 'https://reserve-hotateya.github.io/img/course-tokusen.jpg',
         name: { ja: '特選焼肉コース', en: 'Premium Yakiniku Course', 'zh-Hans': '特选烤肉套餐', 'zh-Hant': '特選燒肉套餐' },
         items: { ja: 'タン塩・津軽どり・国産牛厚切りカルビ・厚切りハラミ・黒毛和牛焼きしゃぶカルビ・国産牛ホルモン・焼野菜盛合せ・キムチ盛合せ・野菜サラダ・サンチュ・ヤンニョン豆腐・海苔まみれご飯 または ハーフ冷麺',
           en: 'Salted tongue, Tsugaru chicken, thick-cut beef kalbi, thick-cut skirt steak, Kuroge Wagyu thin-sliced kalbi, beef offal, grilled vegetables, kimchi, salad, lettuce wraps, yangnyeom tofu, seaweed rice or half cold noodles',
@@ -1023,10 +1023,12 @@
   // ───── テーブルの枠で数えるお店（帆立家）：1テーブルの人数＋1名のときだけ「1テーブル／2テーブル」を選ぶ ─────
   function tableSize() { const s = state.store && storeConf(); return (s && s.tableSize) || 0 }
   function seatChoice() { const s = state.store && storeConf(); return !!(s && s.snugChoice && s.tableSize) && Number($('people').value) === s.tableSize + 1 }
-  // その日の1テーブルの人数（混む日は多め。コースは混む日もふだんの人数）
+  // その日の1テーブルの人数（混む日は多め。tableSize を書いたコースは、いつもその人数）
   function tableSizeOn(date) {
     const s = storeConf()
-    if (!s.busyTableSize || state.plan === 'course' || !date) return s.tableSize
+    const c = state.plan === 'course' && (s.courses || []).find((x) => x.id === state.course)
+    if (c && c.tableSize) return c.tableSize
+    if (!s.busyTableSize || !date) return s.tableSize
     const [y, m, d] = date.split('-').map(Number)
     return s.busyWeekdays.indexOf(new Date(y, m - 1, d).getDay()) >= 0 || s.busyDates.indexOf(date) >= 0 ? s.busyTableSize : s.tableSize
   }
