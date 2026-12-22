@@ -852,7 +852,9 @@
       $('stores').appendChild(b)
     })
   }
-  const DEFAULT_STORE = '帆立家'
+  // お店ごとのアドレス（reserve-nandaimon.github.io など）で開いたら、そのお店に決める。ほかは帆立家
+  const HOST_STORE = { 'reserve-nandaimon.github.io': '南大門', 'reserve-kakigen.github.io': '柿源' }
+  const DEFAULT_STORE = HOST_STORE[location.hostname] || '帆立家'
   function start(config, params) {
     state.config = config
     state.view = config.minDate.slice(0, 7)

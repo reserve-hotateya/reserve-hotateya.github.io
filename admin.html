@@ -348,7 +348,7 @@
   // URLからは消さない。消すと「ホーム画面に追加」したアイコンに合言葉が入らず、開けなくなるため
   // （ホーム画面のアイコンは、Safariとは別の入れ物で動くので、覚えた合言葉を引き継げない）。
   const params = new URLSearchParams(location.search)
-  const store = params.get('store') || '帆立家'
+  const store = params.get('store') || ({ 'reserve-nandaimon.github.io': '南大門', 'reserve-kakigen.github.io': '柿源' })[location.hostname] || '帆立家'
   const hash = new URLSearchParams(location.hash.slice(1))
   const keyName = 'reserveAdminKey'
   if (hash.get('k')) localStorage.setItem(keyName, hash.get('k'))
