@@ -821,7 +821,7 @@
       { name: '帆立家', label: '青森 帆立家', en: 'Aomori Hotateya', maxPartySize: 8, closedWeekdays: [], closedDates: ['2027-01-07'], phone: '017-757-9255', courses: [], courseRule: null, drink: null, tableSize: 4, busyTableSize: 0, busyWeekdays: [], busyDates: [], snugChoice: true, walkIn: true, seatLimit: { from: '00:00', minutes: 120, lastOrder: 90 }, minDaysAhead: 1, cutoffTime: '23:00', kidsAge: 'preschool', seatTypes: [], takeout: null },
       { name: '柿源', open: false, label: 'うなぎの柿源', en: 'Unagi Kakigen', maxPartySize: 6, closedWeekdays: [], closedDates: ['2026-12-31', '2027-01-05'], phone: '017-763-0015', courses: [], courseRule: null, drink: null, tableSize: 6, busyTableSize: 0, busyWeekdays: [], busyDates: [], snugChoice: false, minDaysAhead: 1, cutoffTime: '', kidsAge: '', seatTypes: [{ max: 1, ja: 'カウンター', en: 'Counter', 'zh-Hans': '吧台座位', 'zh-Hant': '吧台座位' }, { max: 2, ja: '2名席', en: 'Table for 2', 'zh-Hans': '2人桌', 'zh-Hant': '2人桌' }, { max: 4, ja: '4名席', en: 'Table for 4', 'zh-Hans': '4人桌', 'zh-Hant': '4人桌' }, { max: 6, perSlot: 1, ja: '6名席', en: 'Table for 6', 'zh-Hans': '6人桌', 'zh-Hant': '6人桌' }],
         // うな重のテイクアウト（Code.gs の takeout と同じにしておく。2026-12-21 にお店から：10時〜20時・税込の金額・10個以上は2日前まで）
-        takeout: { times: [['10:00', '20:00']], stepMinutes: 30, minutes: 30, bulk: { qty: 10, daysBefore: 2 }, items: [
+        takeout: { times: [['10:00', '20:00']], stepMinutes: 30, minutes: 30, bulk: { qty: 10, daysBefore: 2 }, dateTimes: { '2027-01-01': [['17:00', '20:00']] }, items: [
           { id: 'nami', short: '並', price: 1922, name: { ja: 'うな重（並）', en: 'Unaju – Regular', 'zh-Hans': '鳗鱼饭（并）', 'zh-Hant': '鰻魚飯（並）' } },
           { id: 'jo', short: '上', price: 3434, name: { ja: 'うな重（上）', en: 'Unaju – Premium', 'zh-Hans': '鳗鱼饭（上）', 'zh-Hant': '鰻魚飯（上）' } },
           { id: 'tokujo', short: '特上', price: 5162, name: { ja: 'うな重（特上）', en: 'Unaju – Special Premium', 'zh-Hans': '鳗鱼饭（特上）', 'zh-Hant': '鰻魚飯（特上）' } },
@@ -926,7 +926,7 @@
   function orderTotal() { return orderItems().reduce((n, x) => n + x.item.price * x.qty, 0) }
   function pickupTimes() {
     const tk = storeTakeout(); const out = []
-    tk.times.forEach(([a, b]) => { const m = (x) => Number(x.slice(0, 2)) * 60 + Number(x.slice(3, 5)); for (let i = m(a); i <= m(b); i += tk.stepMinutes) out.push(String(i / 60 | 0).padStart(2, '0') + ':' + String(i % 60).padStart(2, '0')) })
+    ;((tk.dateTimes || {})[$('date').value] || tk.times).forEach(([a, b]) => { const m = (x) => Number(x.slice(0, 2)) * 60 + Number(x.slice(3, 5)); for (let i = m(a); i <= m(b); i += tk.stepMinutes) out.push(String(i / 60 | 0).padStart(2, '0') + ':' + String(i % 60).padStart(2, '0')) })
     return out
   }
   function maybeChoose() {
@@ -1127,7 +1127,9 @@
       if (ds < limit) return true
       if (s.cutoffTime && ds === limit && jstNow() >= s.cutoffTime) return true
     }
-    if (s && (s.closedDates || []).indexOf(ds) >= 0) return true
+    // テイクアウトで受け取り時間を日で決めてある日（dateTimes）は、席の予約が休みの日でも選べる
+    const tkDay = isTakeout() && !!(storeTakeout().dateTimes || {})[ds]
+    if (s && !tkDay && (s.closedDates || []).indexOf(ds) >= 0) return true
     return !!(s && s.closedWeekdays.indexOf(new Date(y, m - 1, d).getDay()) >= 0)
   }
   function setDate(ds) {
