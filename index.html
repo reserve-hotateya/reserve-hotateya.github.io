@@ -147,6 +147,8 @@
   .picking #modePick { display: none; }
   .pick-list button small { display: block; font-size: 12px; letter-spacing: .06em; opacity: .75; margin-top: 4px; }
   /* テイクアウトの注文（品ごとに数を選ぶ） */
+  .tophone { font-size: 14px; color: var(--on-bg); text-align: center; border: 1px solid var(--on-bg-line); border-radius: 12px; padding: 12px 14px; margin: 0 0 16px; line-height: 1.8; text-wrap: balance; }
+  .tophone a { color: var(--on-bg); text-decoration: none; border-bottom: 1px solid var(--on-bg-line); font-size: 17px; letter-spacing: .1em; }
   .modeback { font: inherit; font-size: 13px; display: block; margin: 0 auto 14px; padding: 8px 12px; border: 0; background: transparent; color: var(--on-bg-sub); text-decoration: underline; cursor: pointer; }
   .to-items { display: grid; gap: 8px; }
   .to-note { display: block; margin-top: 8px; color: var(--sub, #6f685e); font-size: 12px; font-weight: 400; line-height: 1.7; }
@@ -266,6 +268,7 @@
   <!-- 入力 -->
   <form id="form" novalidate>
     <button type="button" class="modeback" id="modeBack" hidden data-t="modeBack">← お席のご予約／テイクアウトを選び直す</button>
+    <p class="tophone" id="toPhone" hidden></p>
     <div class="card" id="storeCard">
       <div class="step"><span class="n">01</span><span data-t="stStore">店舗</span></div>
       <div class="stores" id="stores"></div>
@@ -423,7 +426,7 @@
       badName: 'お名前はカタカナでご入力ください（例：ホタテ タロウ）', missHead: 'まだ入力されていない項目があります', missAgree: 'キャンセルについての確認（チェック）', missStore: '店舗', badPhone: '電話番号をご確認ください（例：090-1234-5678）', badEmail: 'メールアドレスをご確認ください',
       kStore: '店舗', kWhen: '日時', kPeople: '人数', kName: 'お名前', kPhone: '電話番号', kEmail: 'メール', kNote: 'ご要望',
       loadErr: '読み込めませんでした：', netErr: '通信できませんでした。電波のよい所でもう一度お試しください。',
-      tel: 'お電話でのご予約・ご相談', sep: '　',
+      tel: 'お電話でのご予約・ご相談', sep: '　', toByPhone: 'お弁当（うな重）のテイクアウトは、お電話でご注文ください。',
       modeAsk: 'ご希望の内容をお選びください', modeSeat: 'お席のご予約', modeTakeout: 'うな重テイクアウトのご予約', modeTakeoutSub: 'お店でのお受け取り', modeBack: '← お席のご予約／テイクアウトを選び直す',
       toStep: 'ご注文・お受け取りの日時', toLead: 'ご注文の内容と、お受け取りの日時をお選びください', toItems: 'ご注文', toTime: 'お受け取りの時間', toTax: '税込', toTotal: '合計',
       toBulk: (q, d) => q + '個以上のご注文は、お受け取りの' + d + '日前までにお願いいたします。', toPolicy: 'ご注文の変更・キャンセルは、<b>お受け取りの前日まで</b>にお電話でご連絡ください。<br><b>当日のキャンセル</b>は、代金をいただきます。<br>お支払いは、お受け取りのときに店頭でお願いいたします。',
@@ -466,7 +469,7 @@
       badName: 'Please enter your name', missHead: 'Some items are still missing', missAgree: 'Cancellation policy (tick the box)', missStore: 'Restaurant', badPhone: 'Please check the phone number (with country code, e.g. +1 555 123 4567)', badEmail: 'Please check the email address',
       kStore: 'Restaurant', kWhen: 'Date & time', kPeople: 'Guests', kName: 'Name', kPhone: 'Phone', kEmail: 'Email', kNote: 'Requests',
       loadErr: 'Could not load: ', netErr: 'Connection failed. Please try again where the signal is better.',
-      tel: 'Reservations & inquiries by phone', sep: ' ', doneSep: '  ·  ',
+      tel: 'Reservations & inquiries by phone', sep: ' ', toByPhone: 'For takeout bento (Unaju), please order by phone.', doneSep: '  ·  ',
       modeAsk: 'What would you like to do?', modeSeat: 'Reserve a table', modeTakeout: 'Order Unaju to take out', modeTakeoutSub: 'Pick up at the restaurant', modeBack: '← Choose again: table or takeout',
       toStep: 'Order & pickup time', toLead: 'Please choose your order and pickup date and time', toItems: 'Order', toTime: 'Pickup time', toTax: 'tax incl.', toTotal: 'Total',
       toBulk: (q, d) => 'Orders of ' + q + ' or more must be placed at least ' + d + ' days before pickup.', toPolicy: 'To change or cancel your order, please call us <b>by the day before pickup</b>.<br>Orders <b>cancelled on the day of pickup</b> will be charged in full.<br>Please pay at the restaurant when you pick up your order.',
@@ -509,7 +512,7 @@
       badName: '请输入姓名', missHead: '还有未填写的项目', missAgree: '取消规定的确认（请勾选）', missStore: '店铺', badPhone: '请确认电话号码（请加国家代码，例：+86 138 0000 0000）', badEmail: '请确认电子邮箱',
       kStore: '店铺', kWhen: '日期时间', kPeople: '人数', kName: '姓名', kPhone: '电话', kEmail: '邮箱', kNote: '备注',
       loadErr: '无法加载：', netErr: '网络连接失败，请在信号良好的地方重试。',
-      tel: '电话预约・咨询', sep: '　',
+      tel: '电话预约・咨询', sep: '　', toByPhone: '外带便当（鳗鱼饭）请致电订购。',
       modeAsk: '请选择您需要的服务', modeSeat: '预约座位', modeTakeout: '预约鳗鱼饭外带', modeTakeoutSub: '到店自取', modeBack: '← 重新选择：订座／外带',
       toStep: '订单・取餐日期和时间', toLead: '请选择订单内容和取餐日期、时间', toItems: '订单', toTime: '取餐时间', toTax: '含税', toTotal: '合计',
       toBulk: (q, d) => q + '份以上的订单，请最晚于取餐' + d + '天前下单。', toPolicy: '如需更改或取消订单，请<b>最晚于取餐前一天</b>致电联系我们。<br><b>当天取消</b>将收取全额费用。<br>请在取餐时到店付款。',
@@ -552,7 +555,7 @@
       badName: '請輸入姓名', missHead: '還有未填寫的項目', missAgree: '取消規定的確認（請勾選）', missStore: '店鋪', badPhone: '請確認電話號碼（請加國碼，例：+886 912 345 678）', badEmail: '請確認電子郵件',
       kStore: '店鋪', kWhen: '日期時間', kPeople: '人數', kName: '姓名', kPhone: '電話', kEmail: '郵件', kNote: '備註',
       loadErr: '無法載入：', netErr: '網路連線失敗，請在訊號良好的地方重試。',
-      tel: '電話預約・諮詢', sep: '　',
+      tel: '電話預約・諮詢', sep: '　', toByPhone: '外帶便當（鰻魚飯）請來電訂購。',
       modeAsk: '請選擇您需要的服務', modeSeat: '預約座位', modeTakeout: '預約鰻魚飯外帶', modeTakeoutSub: '到店自取', modeBack: '← 重新選擇：訂位／外帶',
       toStep: '訂單・取餐日期與時間', toLead: '請選擇訂單內容與取餐日期、時間', toItems: '訂單', toTime: '取餐時間', toTax: '含稅', toTotal: '合計',
       toBulk: (q, d) => q + '份以上的訂單，請最晚於取餐' + d + '天前下單。', toPolicy: '如需更改或取消訂單，請<b>最晚於取餐前一天</b>來電聯繫我們。<br><b>當天取消</b>將收取全額費用。<br>請於取餐時到店付款。',
@@ -823,7 +826,7 @@
       { name: '帆立家', label: '青森 帆立家', en: 'Aomori Hotateya', maxPartySize: 8, closedWeekdays: [], closedDates: ['2027-01-07'], phone: '017-757-9255', courses: [], courseRule: null, drink: null, tableSize: 4, busyTableSize: 0, busyWeekdays: [], busyDates: [], snugChoice: true, walkIn: true, seatLimit: { from: '00:00', minutes: 120, lastOrder: 90 }, minDaysAhead: 1, cutoffTime: '23:00', kidsAge: 'preschool', seatTypes: [], takeout: null },
       { name: '柿源', open: false, label: 'うなぎの柿源', en: 'Unagi Kakigen', maxPartySize: 8, closedWeekdays: [], closedDates: ['2027-01-05'], phone: '017-763-0015', courses: [], courseRule: null, drink: null, tableSize: 6, busyTableSize: 0, busyWeekdays: [], busyDates: [], snugChoice: false, minDaysAhead: 1, cutoffTime: '', kidsAge: '', seatTypes: [{ max: 1, ja: 'カウンター', en: 'Counter', 'zh-Hans': '吧台座位', 'zh-Hant': '吧台座位' }, { max: 2, ja: '2名席', en: 'Table for 2', 'zh-Hans': '2人桌', 'zh-Hant': '2人桌' }, { max: 4, ja: '4名席', en: 'Table for 4', 'zh-Hans': '4人桌', 'zh-Hant': '4人桌' }, { max: 6, perSlot: 2, ja: '6名席', en: 'Table for 6', 'zh-Hans': '6人桌', 'zh-Hant': '6人桌' }],
         // うな重のテイクアウト（Code.gs の takeout と同じにしておく。2026-12-21 にお店から：10時〜20時・税込の金額・10個以上は2日前まで）
-        takeout: { times: [['10:00', '20:00']], stepMinutes: 30, minutes: 30, bulk: { qty: 10, daysBefore: 2 }, dateTimes: { '2026-12-31': [['10:00', '16:00']], '2027-01-01': [['17:00', '20:00']] }, items: [
+        takeout: { online: false, times: [['10:00', '20:00']], stepMinutes: 30, minutes: 30, bulk: { qty: 10, daysBefore: 2 }, dateTimes: { '2026-12-31': [['10:00', '16:00']], '2027-01-01': [['17:00', '20:00']] }, items: [
           { id: 'nami', short: '並', price: 1922, name: { ja: 'うな重（並）', en: 'Unaju – Regular', 'zh-Hans': '鳗鱼饭（并）', 'zh-Hant': '鰻魚飯（並）' } },
           { id: 'jo', short: '上', price: 3434, name: { ja: 'うな重（上）', en: 'Unaju – Premium', 'zh-Hans': '鳗鱼饭（上）', 'zh-Hant': '鰻魚飯（上）' } },
           { id: 'tokujo', short: '特上', price: 5162, name: { ja: 'うな重（特上）', en: 'Unaju – Special Premium', 'zh-Hans': '鳗鱼饭（特上）', 'zh-Hant': '鰻魚飯（特上）' } },
@@ -920,7 +923,9 @@
   }
 
   // ───── 席の予約／テイクアウト（テイクアウトのあるお店だけ、言語のあとに選ぶ） ─────
-  function storeTakeout() { const s = state.config && state.store && storeConf(); return (s && s.takeout) || null }
+  // online: false のお店は、テイクアウトをネットで受けない（席の予約のページに「お電話ください」と出す）
+  function storeTakeout() { const s = state.config && state.store && storeConf(); return (s && s.takeout && s.takeout.online !== false && s.takeout) || null }
+  function takeoutByPhone() { const s = state.config && state.store && storeConf(); return !!(s && s.takeout && s.takeout.online === false && s.phone) }
   function isTakeout() { return state.mode === 'takeout' && !!storeTakeout() }
   function itemName(i) { return i.name[state.lang] || i.name.ja }
   function orderItems() { const tk = storeTakeout(); return tk ? tk.items.map((i) => ({ item: i, qty: state.qty[i.id] || 0 })).filter((x) => x.qty > 0) : [] }
@@ -945,6 +950,8 @@
     const tk = isTakeout()
     $('seatPart').hidden = tk; $('toPart').hidden = !tk
     $('modeBack').hidden = !storeTakeout()
+    $('toPhone').hidden = !takeoutByPhone()
+    $('toPhone').innerHTML = takeoutByPhone() ? t('toByPhone') + '<br><a href="tel:' + esc(storeConf().phone.replace(/[^\d+]/g, '')) + '">' + esc(storeConf().phone) + '</a>' : ''
     $('modeName').textContent = state.store ? storeLabel(state.store) : ''
     $('stWhen').textContent = t(tk ? 'toStep' : 'stWhen'); $('lead').textContent = t(tk ? 'toLead' : 'lead')
     $('timeLabel').textContent = t(tk ? 'toTime' : 'time')
